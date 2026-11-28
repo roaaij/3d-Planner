@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Meeting Room Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+
+  <section id="planner-section" class="section planner">
+    <div class="wrap">
+      <div class="sec-head light">
+        <span class="eyebrow">3D room planner</span>
+        <h2>Plan your room in 3D</h2>
+        <p>Set the room size and seats. Walk around the room, sit in any chair, and see what the camera and mics will cover.</p>
+      </div>
+
+      <div class="planner-shell">
+        <div class="stage-wrap">
+          <div id="stage" class="stage" aria-label="Interactive 3D meeting room preview" role="img"></div>
+          <noscript><p class="stage-msg">Enable JavaScript to use the 3D planner.</p></noscript>
+
+          <div class="hud hud-tl"><span class="pill" data-room-size>6.0 × 4.0 m</span><span class="pill" data-room-people>7 people</span></div>
+          <div class="hud hud-tr" role="group" aria-label="Camera view">
+            <button type="button" class="vbtn active" data-view="orbit">Orbit</button>
+            <button type="button" class="vbtn" data-view="top">Top</button>
+            <button type="button" class="vbtn" data-view="seat">Seat view</button>
+          </div>
+          <div class="hud hud-br">
+            <button type="button" class="vbtn" data-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" class="vbtn" data-zoom="out" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="vbtn" data-reset>Reset</button>
+          </div>
+          <div class="hud hud-bl"><span class="seat-info" data-seat-info role="status">Drag to rotate · Ctrl + scroll to zoom</span></div>
+        </div>
+
+        <aside class="controls" aria-label="Room settings">
+          <div class="ctl">
+            <label for="len">Length <output id="lenOut">6.0 m</output></label>
+            <input id="len" type="range" min="3" max="18" step="0.5" value="6">
+          </div>
+          <div class="ctl">
+            <label for="wid">Width <output id="widOut">4.0 m</output></label>
+            <input id="wid" type="range" min="2.5" max="12" step="0.5" value="4">
+          </div>
+          <div class="ctl">
+            <label for="seats">Seats <output id="seatsOut">7</output></label>
+            <input id="seats" type="range" min="2" max="24" step="1" value="7">
+            <div class="presets" role="group" aria-label="Seat presets"><button type="button" data-preset="4">4</button><button type="button" data-preset="8">8</button><button type="button" data-preset="12">12</button><button type="button" data-preset="18">18</button></div>
+          </div>
+
+          <div class="ctl"><span class="lbl">Table shape</span>
+            <div class="seg dark" role="group" aria-label="Table shape">
+              <button type="button" data-shape="rect" class="active">Rectangular</button>
+              <button type="button" data-shape="boat">Boat</button>
+              <button type="button" data-shape="oval">Oval</button>
+            </div>
+          </div>
+          <div class="ctl"><span class="lbl">Display</span>
+            <div class="seg dark" role="group" aria-label="Display type">
+              <button type="button" data-display="auto" class="active">Auto</button>
+              <button type="button" data-display="panel">V7 panel</button>
+              <button type="button" data-display="led">LED wall</button>
+            </div>
+          </div>
+          <div class="ctl"><span class="lbl">Table finish</span>
+            <div class="swatches" role="group" aria-label="Table finish">
+              <button type="button" data-finish="oak" aria-label="Oak"><i style="background:#c9a26b"></i>Oak</button>
+              <button type="button" data-finish="teak" class="active" aria-label="Teak"><i style="background:#9c6a3c"></i>Teak</button>
+              <button type="button" data-finish="walnut" aria-label="Walnut"><i style="background:#5b3d2b"></i>Walnut</button>
+            </div>
+          </div>
+          <div class="ctl toggles">
+            <label class="tg"><input type="checkbox" id="tgPeople" checked> People seated</label>
+            <label class="tg"><input type="checkbox" id="tgLights" checked> Room lights on</label>
+            <label class="tg"><input type="checkbox" id="tgCov" checked> Camera &amp; mic coverage</label>
+          </div>
+          <div class="ctl"><label for="seatSel">Explore a seat</label>
+            <select id="seatSel"></select>
+          </div>
+          <button type="button" class="btn btn-block" id="replay">Replay seating</button>
+        </aside>
+      </div>
+
+      <div class="result" id="result" aria-live="polite">
+        <div class="r-main"><span class="eyebrow">Suggested starting setup</span><h3 id="rType">Medium conference room</h3><p id="rNote" class="muted-light"></p></div>
+        <dl>
+          <div><dt>Display to discuss</dt><dd id="rDisplay"></dd></div>
+          <div><dt>MAXHUB kit</dt><dd id="rKit"></dd></div>
+          <div><dt>Table &amp; space</dt><dd id="rTable"></dd></div>
+          <div><dt>Camera &amp; mic coverage</dt><dd id="rCov"></dd></div>
+        </dl>
+</div>
+    </div>
+  </section>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
